@@ -1,10 +1,10 @@
 package com.example.cicd;
 
-import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
 
 /**
  * Hinweise:
@@ -18,6 +18,18 @@ class CalculatorTest {
         Calculator c = new Calculator();
         assertEquals(5, c.add(2, 3));
         // TODO: weitere Grenzfälle (z. B. negative Zahlen)
+    }
+
+    @Test
+    void add_shouldSumTwoNegativeIntegers() {
+        Calculator c = new Calculator();
+        assertEquals(-15, c.add(-12, -3));
+    }
+
+    @Test
+    void add_shouldProduceOverflow() {
+        Calculator c = new Calculator();
+        assertEquals(-2147483648, c.add(2147483647, 1));
     }
 
     @Test
